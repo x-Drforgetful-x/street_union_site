@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load money_tags %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+        <div class="page-section-kicker mb-2">Product Setup</div>
+        <h1 class="h3 mb-1">Products & Categories</h1>
+        <p class="text-muted mb-0">Save common products/services once, then select them from the quote or invoice dropdown.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-outline-dark" href="{% url 'product-category-create' %}">Add Category</a>
+        <a class="btn btn-warning" href="{% url 'product-create' %}">Add Product</a>
+    </div>
+</div>
+<div class="card border-0 shadow-sm rounded-4 premium-card mb-4">
+    <div class="card-body p-4">
+        <form class="row g-3" method="get">
+            <div class="col-md-4"><input class="form-control form-control-lg" type="search" name="q" value="{{ search_query }}" placeholder="Search products..."></div>
+            <div class="col-md-3">
+                <select class="form-select form-select-lg" name="category">
+                    <option value="">All categories</option>
+                    {% for category in categories %}<option value="{{ category.id }}" {% if selected_category == category.id|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select form-select-lg" name="type">
+                    <option value="">All types</option>
+                    {% for value, label in product_type_choices %}<option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2"><button class="btn btn-dark btn-lg w-100" type="submit">Filter</button></div>
+        </form>
+    </div>
+</div>
+<div class="card border-0 shadow-sm rounded-4 premium-card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Product</th><th>Category</th><th>Type</th><th class="money-cell">Price</th><th>VAT</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td><strong>{{ product.name }}</strong><br><span class="text-muted small">{{ product.description|truncatechars:90 }}</span></td>
+                    <td>{{ product.category|default:'-' }}</td>
+                    <td>{{ product.get_product_type_display }}</td>
+                    <td class="money-cell">{{ product.unit_price|money }}</td>
+                    <td>{% if product.is_vatable %}Yes{% else %}No{% endif %}</td>
+                    <td>{% if product.is_active %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-secondary">Hidden</span>{% endif %}</td>
+                    <td class="text-end"><a class="btn btn-sm btn-outline-dark" href="{% url 'product-update' product.pk %}">Edit</a> <a class="btn btn-sm btn-outline-danger" href="{% url 'product-delete' product.pk %}">Delete</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center py-5 text-muted">No products added yet. Add your first product to use dropdown line items.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

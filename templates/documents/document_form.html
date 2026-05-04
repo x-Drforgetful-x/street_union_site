@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+{% load form_tags %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 premium-card">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                    <div>
+                        <div class="page-section-kicker mb-2">Premium Document Builder</div>
+                        <h1 class="h4 mb-1">{{ title }}</h1>
+                        <p class="text-muted mb-0">Choose saved products from the dropdown, then add extra line-item details where needed.</p>
+                    </div>
+                    <a class="btn btn-outline-dark btn-sm" href="{% url 'product-list' %}">Manage Products</a>
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        {% for field in form %}
+                        <div class="{% if field.name == 'notes' or field.name == 'terms' %}col-12{% else %}col-md-6{% endif %}">
+                            <label class="form-label fw-semibold">{{ field.label }}</label>
+                            {% if field.name == 'number' %}
+                                <div class="document-number-box">{{ field|add_class:'form-control border-0 bg-transparent fw-bold p-0 document-number-input' }}</div>
+                                <div class="form-text">Generated automatically using the prefix and the next live number.</div>
+                            {% elif field.field.widget.input_type == 'checkbox' %}
+                                <div class="form-check mt-2">{{ field }} <label class="form-check-label">{{ field.label }}</label></div>
+                            {% else %}
+                                {% if field.name == 'document_type' %}
+                                    {{ field|add_class:'form-select form-select-lg document-type-select' }}
+                                {% elif field.name == 'notes' or field.name == 'terms' %}
+                                    {{ field|add_class:'form-control form-control-lg text-area-premium' }}
+                                {% else %}
+                                    {{ field|add_class:'form-control form-control-lg' }}
+                                {% endif %}
+                            {% endif %}
+                            {% if field.errors %}<div class="text-danger small">{{ field.errors|join:', ' }}</div>{% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <hr class="my-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <h2 class="h5 mb-0">Line Items</h2>
+                        <p class="text-muted mb-0 small">Use Category → Type → Product to keep quotes clean and business-ready.</p>
+                    </div>
+                    {{ formset.management_form }}
+                    {% for item_form in formset %}
+                        <div class="border rounded-4 p-3 mb-3 bg-light-subtle line-item-card">
+                            <div class="row g-3">
+                                {% for field in item_form.visible_fields %}
+                                <div class="{% if field.name == 'details' %}col-12{% else %}col-md-6{% endif %}">
+                                    <label class="form-label">{{ field.label }}</label>
+                                    {% if field.field.widget.input_type == 'checkbox' %}
+                                        <div class="form-check mt-2">{{ field|add_class:'form-check-input' }} <label class="form-check-label">Vatable item</label></div>
+                                    {% elif field.name == 'category_filter' %}
+                                        {{ field|add_class:'form-select form-select-lg category-filter-select' }}
+                                    {% elif field.name == 'product_type_filter' %}
+                                        {{ field|add_class:'form-select form-select-lg product-type-filter-select' }}
+                                    {% elif field.name == 'product' %}
+                                        {{ field|add_class:'form-select form-select-lg product-select' }}
+                                        <div class="form-text">Choosing a product fills item name, details, price, and VAT automatically.</div>
+                                    {% elif field.name == 'details' %}
+                                        {{ field|add_class:'form-control form-control-lg text-area-premium item-details-field' }}
+                                    {% else %}
+                                        {{ field|add_class:'form-control form-control-lg' }}
+                                    {% endif %}
+                                    {% if field.errors %}<div class="text-danger small">{{ field.errors|join:', ' }}</div>{% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% for hidden in item_form.hidden_fields %}{{ hidden }}{% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <button class="btn btn-warning" type="submit">Save and Generate PDF</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 mb-4 premium-card">
+            <div class="card-body p-4">
+                <h2 class="h5">Product dropdown flow</h2>
+                <ul class="mb-0">
+                    <li>Add categories like Printing, Branding, Web Design, IT Support.</li>
+                    <li>Add products once with default price and VAT settings.</li>
+                    <li>Pick the product on quotes and invoices instead of typing again.</li>
+                    <li>Use the Details block for custom job notes.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card border-0 shadow-sm rounded-4 premium-card">
+            <div class="card-body p-4">
+                <h2 class="h5">Before you start</h2>
+                <p class="mb-0 text-muted">Open <strong>Products</strong> and set up common services/products first. You can still type custom line items when needed.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{{ next_numbers|json_script:"next-number-map" }}
+{{ products_json|json_script:"product-data" }}
+<script>
+const typeSelect = document.querySelector('.document-type-select');
+const numberInput = document.querySelector('.document-number-input');
+const numberMapScript = document.getElementById('next-number-map');
+const nextNumberUrl = "{{ next_number_url }}";
+let nextNumberMap = {};
+if (numberMapScript) {
+  try { nextNumberMap = JSON.parse(numberMapScript.textContent); } catch (e) { nextNumberMap = {}; }
+}
+async function refreshDocumentNumber() {
+  if (!typeSelect || !numberInput || !nextNumberUrl) return;
+  const selectedType = typeSelect.value || 'quote';
+  if (nextNumberMap[selectedType]) numberInput.value = nextNumberMap[selectedType];
+  try {
+    const response = await fetch(`${nextNumberUrl}?type=${encodeURIComponent(selectedType)}`, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data.number) {
+      numberInput.value = data.number;
+      nextNumberMap[selectedType] = data.number;
+    }
+  } catch (error) { console.warn('Could not fetch next document number', error); }
+}
+if (typeSelect && numberInput) {
+  typeSelect.addEventListener('change', refreshDocumentNumber);
+  refreshDocumentNumber();
+}
+
+const productDataScript = document.getElementById('product-data');
+let productData = [];
+if (productDataScript) {
+  try { productData = JSON.parse(productDataScript.textContent); } catch (e) { productData = []; }
+}
+const productMap = new Map(productData.map(product => [String(product.id), product]));
+
+function rebuildProductOptions(card) {
+  const categorySelect = card.querySelector('.category-filter-select');
+  const typeSelect = card.querySelector('.product-type-filter-select');
+  const productSelect = card.querySelector('.product-select');
+  if (!productSelect) return;
+
+  const selectedProduct = productSelect.value;
+  const categoryId = categorySelect ? categorySelect.value : '';
+  const productType = typeSelect ? typeSelect.value : '';
+  const matchingProducts = productData.filter(product => {
+    const categoryMatches = !categoryId || String(product.category_id || '') === String(categoryId);
+    const typeMatches = !productType || String(product.product_type || '') === String(productType);
+    return categoryMatches && typeMatches;
+  });
+
+  productSelect.innerHTML = '';
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = matchingProducts.length ? 'Choose product / service' : 'No products for this filter';
+  productSelect.appendChild(placeholder);
+
+  const groups = new Map();
+  matchingProducts.forEach(product => {
+    const groupName = product.category_name || 'Uncategorised';
+    if (!groups.has(groupName)) groups.set(groupName, []);
+    groups.get(groupName).push(product);
+  });
+
+  groups.forEach((items, groupName) => {
+    const optgroup = document.createElement('optgroup');
+    optgroup.label = groupName;
+    items.forEach(product => {
+      const option = document.createElement('option');
+      option.value = product.id;
+      option.textContent = `${product.name} — ${product.product_type_label} — R ${product.unit_price}`;
+      optgroup.appendChild(option);
+    });
+    productSelect.appendChild(optgroup);
+  });
+
+  if ([...productSelect.options].some(option => option.value === selectedProduct)) {
+    productSelect.value = selectedProduct;
+  }
+}
+
+function setupLineItemCard(card) {
+  const categorySelect = card.querySelector('.category-filter-select');
+  const typeSelect = card.querySelector('.product-type-filter-select');
+  const productSelect = card.querySelector('.product-select');
+  if (!productSelect) return;
+
+  if (productSelect.value) {
+    const product = productMap.get(String(productSelect.value));
+    if (product) {
+      if (categorySelect) categorySelect.value = product.category_id || '';
+      if (typeSelect) typeSelect.value = product.product_type || '';
+    }
+  }
+  rebuildProductOptions(card);
+
+  [categorySelect, typeSelect].forEach(filter => {
+    if (!filter) return;
+    filter.addEventListener('change', () => {
+      productSelect.value = '';
+      rebuildProductOptions(card);
+    });
+  });
+
+  productSelect.addEventListener('change', function () {
+    const product = productMap.get(String(productSelect.value));
+    if (!product) return;
+    if (categorySelect) categorySelect.value = product.category_id || '';
+    if (typeSelect) typeSelect.value = product.product_type || '';
+    const descriptionInput = card.querySelector('input[name$="-description"]');
+    const detailsInput = card.querySelector('textarea[name$="-details"]');
+    const priceInput = card.querySelector('input[name$="-unit_price"]');
+    const vatInput = card.querySelector('input[name$="-is_vatable"]');
+    if (descriptionInput) descriptionInput.value = product.name || '';
+    if (detailsInput) detailsInput.value = product.description || '';
+    if (priceInput) priceInput.value = product.unit_price || '0.00';
+    if (vatInput) vatInput.checked = Boolean(product.is_vatable);
+  });
+}
+
+document.querySelectorAll('.line-item-card').forEach(setupLineItemCard);
+</script>
+{% endblock %}

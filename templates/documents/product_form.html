@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load form_tags %}
+{% block title %}Product{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8"><div class="card border-0 shadow-sm rounded-4 premium-card"><div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4"><div><div class="page-section-kicker mb-2">Product Setup</div><h1 class="h4 mb-0">Product</h1></div><a class="btn btn-outline-dark" href="{% url 'product-list' %}">Back</a></div>
+    <form method="post">{% csrf_token %}<div class="row g-3">
+        {% for field in form %}<div class="{% if field.name == 'description' %}col-12{% else %}col-md-6{% endif %}"><label class="form-label fw-semibold">{{ field.label }}</label>{% if field.field.widget.input_type == 'checkbox' %}<div class="form-check mt-2">{{ field|add_class:'form-check-input' }} <label class="form-check-label">{{ field.label }}</label></div>{% elif field.name == 'category' or field.name == 'product_type' %}{{ field|add_class:'form-select form-select-lg' }}{% elif field.name == 'description' %}{{ field|add_class:'form-control form-control-lg text-area-premium' }}{% else %}{{ field|add_class:'form-control form-control-lg' }}{% endif %}{% if field.errors %}<div class="text-danger small">{{ field.errors|join:', ' }}</div>{% endif %}</div>{% endfor %}
+    </div><button class="btn btn-warning mt-4" type="submit">Save Product</button></form>
+</div></div></div></div>
+{% endblock %}

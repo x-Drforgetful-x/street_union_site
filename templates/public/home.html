@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Street Union Collective | One Collective. Endless Solutions.</title>
+  <meta name="description" content="Street Union Collective delivers printing, branding, web design, software, IT support, clothing supply, and food business solutions under one powerful brand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'website/styles.css' %}" />
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+
+  <div class="site-noise"></div>
+
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <img src="{% static 'website/assets/logo-light.png' %}" alt="Street Union Collective logo" class="nav-logo">
+        <span class="brand-text">
+          <strong>Street Union</strong>
+          <small>Collective</small>
+        </span>
+      </a>
+      <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="bi bi-list text-white fs-2"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#divisions">Divisions</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-brand" href="#contact">Start a Project</a></li>
+          <li class="nav-item"><a class="nav-link staff-access-link" href="{% url 'dashboard' %}">Staff Access</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center min-vh-100 pt-5">
+        <div class="col-lg-7">
+          <div class="eyebrow mb-3" data-aos="fade-right">Built for the Culture. Designed for Business.</div>
+          <h1 class="hero-title" data-aos="fade-up" data-aos-delay="50">
+            One Collective.<br>
+            <span>Endless Solutions.</span>
+          </h1>
+          <p class="hero-text" data-aos="fade-up" data-aos-delay="120">
+            Street Union Collective is a multi-division company delivering printing, branding, web design,
+            web development, graphic design, IT support, software solutions, clothing supply, and food
+            business services under one powerful brand.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mt-4" data-aos="fade-up" data-aos-delay="180">
+            <a href="#divisions" class="btn btn-brand btn-lg">Explore Our Divisions</a>
+            <a href="#projects" class="btn btn-outline-light btn-lg btn-ghost">View Projects</a>
+          </div>
+
+          <div class="hero-stats row g-3 mt-4">
+            <div class="col-sm-4" data-aos="zoom-in" data-aos-delay="220">
+              <div class="stat-card">
+                <h3>8+</h3>
+                <p>Business divisions</p>
+              </div>
+            </div>
+            <div class="col-sm-4" data-aos="zoom-in" data-aos-delay="280">
+              <div class="stat-card">
+                <h3>360°</h3>
+                <p>Brand support</p>
+              </div>
+            </div>
+            <div class="col-sm-4" data-aos="zoom-in" data-aos-delay="340">
+              <div class="stat-card">
+                <h3>1</h3>
+                <p>Collective vision</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-card" data-aos="fade-left" data-aos-delay="150">
+            <div class="hero-card-top">
+              <span class="hero-badge">SUC</span>
+              <span class="hero-badge-outline">Business Collective</span>
+            </div>
+            <img src="{% static 'website/assets/logo-light.png' %}" alt="Street Union Collective" class="hero-logo img-fluid">
+            <div class="hero-points">
+              <div><i class="bi bi-check2-circle"></i> Printing & Branding</div>
+              <div><i class="bi bi-check2-circle"></i> Web Design & Development</div>
+              <div><i class="bi bi-check2-circle"></i> IT Support & Software</div>
+              <div><i class="bi bi-check2-circle"></i> Clothing Supply & Food Business</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about" class="section-padding section-dark">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="section-intro" data-aos="fade-up">
+            <span class="section-tag">About the Collective</span>
+            <h2>More than one company.<br>We are a growing collective.</h2>
+            <p>
+              Street Union Collective was built to unify creative, technical, and lifestyle services
+              inside one bold business ecosystem. We do not operate with a small-box mindset. We are
+              building a scalable company structure that can grow into more divisions whenever needed.
+            </p>
+            <p>
+              That means our clients can work with one team for branding, websites, development, print,
+              business support, apparel, and future services as the company expands.
+            </p>
+          </div>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="glass-card">
+                <div class="icon-box"><i class="bi bi-bullseye"></i></div>
+                <h5>Vision</h5>
+                <p>To build an African collective brand known for quality, innovation, and growth.</p>
+              </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="160">
+              <div class="glass-card">
+                <div class="icon-box"><i class="bi bi-lightbulb"></i></div>
+                <h5>Mission</h5>
+                <p>To combine creativity, execution, and technology to power brands and businesses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="about-feature-wrap" data-aos="zoom-in">
+            <div class="about-feature-card main-feature">
+              <img src="{% static 'website/assets/logo-dark.png' %}" alt="Street Union Collective logo dark" class="img-fluid">
+            </div>
+            <div class="about-floating-card card-one">
+              <span>Creative</span>
+              <strong>Design + Branding</strong>
+            </div>
+            <div class="about-floating-card card-two">
+              <span>Technical</span>
+              <strong>Web + Software + IT</strong>
+            </div>
+            <div class="about-floating-card card-three">
+              <span>Lifestyle</span>
+              <strong>Clothing + Food</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="divisions" class="section-padding section-grid">
+    <div class="container">
+      <div class="section-heading text-center mx-auto" data-aos="fade-up">
+        <span class="section-tag">Our Divisions</span>
+        <h2>Everything under one roof</h2>
+        <p>
+          We bring multiple disciplines together so businesses can get premium support from one trusted collective.
+        </p>
+      </div>
+
+      <div class="row g-4 mt-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-printer"></i></div>
+            <h4>Printing & Branding</h4>
+            <p>Large format printing, signage, vehicle branding, corporate branding, and promotional items.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="60">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-window-stack"></i></div>
+            <h4>Web Design & Development</h4>
+            <p>Modern websites, landing pages, business sites, e-commerce ideas, and responsive web experiences.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="120">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-vector-pen"></i></div>
+            <h4>Graphic Design</h4>
+            <p>Logo design, marketing visuals, company profiles, social media graphics, and professional layouts.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="180">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-headset"></i></div>
+            <h4>IT Support</h4>
+            <p>Technical support, setup help, maintenance, troubleshooting, and smart business tech solutions.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-code-slash"></i></div>
+            <h4>Software Development</h4>
+            <p>Custom systems, workflow tools, practical digital solutions, and scalable software ideas.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="60">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-bag"></i></div>
+            <h4>Clothing Supply</h4>
+            <p>Streetwear concepts, branded apparel, fashion supply, and clothing support for growing brands.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="120">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-cup-hot"></i></div>
+            <h4>Food Business</h4>
+            <p>Food brand presentation, packaging ideas, menus, promotion, and business growth support.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="180">
+          <div class="service-card h-100 future-card">
+            <div class="service-icon"><i class="bi bi-plus-circle"></i></div>
+            <h4>Future Divisions</h4>
+            <p>Built to expand. New divisions can be added as the collective grows into new markets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding section-dark process-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5" data-aos="fade-right">
+          <span class="section-tag">How We Work</span>
+          <h2>A clean process that keeps projects moving</h2>
+          <p>
+            From first idea to final launch, we focus on strategy, design quality, and practical results.
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <div class="process-line">
+            <div class="process-step" data-aos="zoom-in" data-aos-delay="0">
+              <span>01</span>
+              <h5>Discover</h5>
+              <p>We learn your brand, goals, and project needs.</p>
+            </div>
+            <div class="process-step" data-aos="zoom-in" data-aos-delay="80">
+              <span>02</span>
+              <h5>Plan</h5>
+              <p>We shape the right concept, structure, and direction.</p>
+            </div>
+            <div class="process-step" data-aos="zoom-in" data-aos-delay="160">
+              <span>03</span>
+              <h5>Build</h5>
+              <p>We design, develop, produce, and refine the work.</p>
+            </div>
+            <div class="process-step" data-aos="zoom-in" data-aos-delay="240">
+              <span>04</span>
+              <h5>Deliver</h5>
+              <p>We launch with quality, care, and clean presentation.</p>
+            </div>
+            <div class="process-step" data-aos="zoom-in" data-aos-delay="320">
+              <span>05</span>
+              <h5>Grow</h5>
+              <p>We support your next stage with scalable solutions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section-padding project-section">
+    <div class="container">
+      <div class="section-heading text-center mx-auto" data-aos="fade-up">
+        <span class="section-tag">Featured Projects</span>
+        <h2>Work people can explore</h2>
+        <p>
+          Add your real projects here over time. This layout is ready for branding, websites, mockups, and design work.
+        </p>
+      </div>
+
+      <div class="row g-4 mt-4">
+        <div class="col-md-6 col-xl-4" data-aos="fade-up">
+          <div class="project-card">
+            <div class="project-top accent-one"></div>
+            <div class="project-body">
+              <span class="project-type">Branding</span>
+              <h4>Corporate Identity Rollout</h4>
+              <p>Logo system, print branding, social assets, and company profile design for a growing business.</p>
+              <a href="#contact" class="project-link">Ask about similar work <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="80">
+          <div class="project-card">
+            <div class="project-top accent-two"></div>
+            <div class="project-body">
+              <span class="project-type">Web Design</span>
+              <h4>Premium Business Website</h4>
+              <p>Responsive Bootstrap website with strong branding, motion, service sections, and lead capture.</p>
+              <a href="#contact" class="project-link">Build my website <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="160">
+          <div class="project-card">
+            <div class="project-top accent-three"></div>
+            <div class="project-body">
+              <span class="project-type">Print & Apparel</span>
+              <h4>Merchandise + Packaging Set</h4>
+              <p>Branded clothing, labels, tags, packaging concepts, and promo design for product presentation.</p>
+              <a href="#contact" class="project-link">See what we can create <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-4" data-aos="fade-up">
+          <div class="project-card">
+            <div class="project-top accent-four"></div>
+            <div class="project-body">
+              <span class="project-type">Software</span>
+              <h4>Custom Workflow Solution</h4>
+              <p>Digital tools built to support process improvement, automation, and smoother operations.</p>
+              <a href="#contact" class="project-link">Talk software <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="80">
+          <div class="project-card">
+            <div class="project-top accent-five"></div>
+            <div class="project-body">
+              <span class="project-type">Food Brand</span>
+              <h4>Food Business Launch Kit</h4>
+              <p>Menu styling, brand presentation, digital promo graphics, and layout support for growth.</p>
+              <a href="#contact" class="project-link">Launch a food brand <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="160">
+          <div class="project-card">
+            <div class="project-top accent-six"></div>
+            <div class="project-body">
+              <span class="project-type">IT Support</span>
+              <h4>Business Setup & Support</h4>
+              <p>Device setup, productivity tools, support systems, and practical help for everyday operations.</p>
+              <a href="#contact" class="project-link">Get support <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding impact-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3 col-6" data-aos="fade-up">
+          <div class="impact-card">
+            <h3>500+</h3>
+            <p>Creative ideas shaped</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="60">
+          <div class="impact-card">
+            <h3>200+</h3>
+            <p>Client conversations</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="120">
+          <div class="impact-card">
+            <h3>8+</h3>
+            <p>Current divisions</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="180">
+          <div class="impact-card">
+            <h3>100%</h3>
+            <p>Commitment to quality</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section-padding section-dark">
+    <div class="container">
+      <div class="section-heading text-center mx-auto" data-aos="fade-up">
+        <span class="section-tag">Testimonials</span>
+        <h2>What clients can say about us</h2>
+        <p>
+          These are sample testimonials for the layout. Replace them with your real client feedback as your portfolio grows.
+        </p>
+      </div>
+
+      <div id="testimonialCarousel" class="carousel slide testimonial-carousel mt-5" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="testimonial-card mx-auto">
+              <div class="quote-mark">“</div>
+              <p>
+                Street Union Collective brought our brand idea to life with a clean visual direction,
+                bold presentation, and solid communication throughout the project.
+              </p>
+              <h5>Thando M.</h5>
+              <span>Branding Client</span>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="testimonial-card mx-auto">
+              <div class="quote-mark">“</div>
+              <p>
+                We needed a website that looked premium and worked well on mobile. The final direction
+                felt modern, powerful, and easy for customers to use.
+              </p>
+              <h5>Jordan K.</h5>
+              <span>Website Client</span>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="testimonial-card mx-auto">
+              <div class="quote-mark">“</div>
+              <p>
+                The collective model makes sense because we could get design, print, and digital support
+                from one place instead of dealing with different suppliers.
+              </p>
+              <h5>Amelia R.</h5>
+              <span>Business Client</span>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <button class="carousel-control-btn" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <button class="carousel-control-btn" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="container">
+      <div class="cta-strip-inner" data-aos="zoom-in">
+        <div>
+          <span class="section-tag">Ready to build?</span>
+          <h3>Let’s create something big together.</h3>
+        </div>
+        <a href="#contact" class="btn btn-brand btn-lg">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-padding contact-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5" data-aos="fade-right">
+          <span class="section-tag">Contact Us</span>
+          <h2>Talk to Street Union Collective</h2>
+          <p>
+            Ready to build your brand, website, business visuals, or next digital idea? Send an enquiry and let’s talk.
+          </p>
+
+          <div class="contact-info">
+            <div class="contact-item"><i class="bi bi-envelope"></i> info@streetunion.co.za</div>
+            <div class="contact-item"><i class="bi bi-telephone"></i> +27 72 996 7675</div>
+            <div class="contact-item"><i class="bi bi-geo-alt"></i> Johannesburg, South Africa</div>
+            <div class="contact-item"><i class="bi bi-globe2"></i> www.streetunion.co.za</div>
+          </div>
+        </div>
+
+        <div class="col-lg-7" data-aos="fade-left">
+          <div class="contact-card">
+            <form>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" placeholder="Your name">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" placeholder="you@example.com">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone Number</label>
+                  <input type="text" class="form-control" placeholder="+27">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Service Needed</label>
+                  <select class="form-select">
+                    <option selected>Select a service</option>
+                    <option>Printing & Branding</option>
+                    <option>Web Design & Development</option>
+                    <option>Graphic Design</option>
+                    <option>IT Support</option>
+                    <option>Software Development</option>
+                    <option>Clothing Supply</option>
+                    <option>Food Business</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Project Details</label>
+                  <textarea class="form-control" rows="5" placeholder="Tell us about your project"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-brand btn-lg w-100">Send Enquiry</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-4">
+          <img src="{% static 'website/assets/logo-light.png' %}" alt="Street Union Collective" class="footer-logo">
+        </div>
+        <div class="col-lg-4 text-center">
+          <p class="mb-0">We don’t just provide services. We build systems, brands, and futures.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="social-links">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small-text">
+        <span>© 2026 Street Union Collective (Pty) Ltd. All rights reserved.</span>
+        <span>Built with Bootstrap, motion, and premium styling.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/27729967675" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="{% static 'website/script.js' %}"></script>
+<a class="private-backoffice-float" href="{% url 'dashboard' %}" aria-label="Staff backoffice">Admin</a>
+</body>
+</html>
